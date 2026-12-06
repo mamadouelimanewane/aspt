@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter, NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import { ArrowUpRight, Compass, Heart, MapPin } from 'lucide-react'
 import { SITES, EVENEMENTS_DEST } from './data/tourisme'
+import TaxePromotion from './TaxePromotion'
+import { useLocalList } from './useLocalList'
 import './style.css'
 
 const publicSite = 'https://www.visitezlesenegal.com/'
@@ -12,30 +14,6 @@ const markets = [
   { name: 'France', arrivals: 36100, nights: 238260 },
   { name: 'Afrique de l’Ouest', arrivals: 29400, nights: 117600 }
 ]
-
-function useLocalList<T>(key: string, initial: T[]) {
-  const [items, setItems] = useState<T[]>(() => {
-    try {
-      const value: unknown = JSON.parse(localStorage.getItem(key) ?? 'null')
-      return Array.isArray(value) ? (value as T[]) : initial
-    } catch {
-      return initial
-    }
-  })
-  const [error, setError] = useState(false)
-  function save(next: T[]) {
-    try {
-      localStorage.setItem(key, JSON.stringify(next))
-      setItems(next)
-      setError(false)
-      return true
-    } catch {
-      setError(true)
-      return false
-    }
-  }
-  return { items, save, error }
-}
 
 function Destination() {
   const [query, setQuery] = useState('')
@@ -265,6 +243,7 @@ function App() {
             <NavLink to="/agenda">Agenda</NavLink>
             <NavLink to="/promotion">Promotion &amp; partenaires</NavLink>
             <NavLink to="/veille">Veille des marchés</NavLink>
+            <NavLink to="/taxe">Taxe touristique</NavLink>
           </nav>
         </div>
       </header>
@@ -274,6 +253,7 @@ function App() {
           <Route path="/agenda" element={<Agenda />} />
           <Route path="/promotion" element={<Promotion />} />
           <Route path="/veille" element={<Veille />} />
+          <Route path="/taxe" element={<TaxePromotion />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
